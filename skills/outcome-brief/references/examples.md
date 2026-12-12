@@ -7,7 +7,9 @@
 ## Outcome Brief
 
 Status: DONE
+
 Outcome: The formatter now preserves comments and passes the repository test suite.
+
 Human action: None
 
 Proof:
@@ -32,7 +34,9 @@ Open:
 ## Outcome Brief
 
 Status: REVIEW
+
 Outcome: The migration and rollback scripts are implemented and verified against a local fixture.
+
 Human action: Review the migration plan before production execution.
 
 Proof:

@@ -164,7 +164,9 @@ Status → Outcome → Human action → Proof → Gaps → Next → Open
 ## Outcome Brief
 
 Status: REVIEW
+
 Outcome: The Copilot plugin, project bridge, and hook adapter are implemented.
+
 Human action: Review the generated repository files before enabling the cloud hook.
 
 Proof:
@@ -198,7 +200,9 @@ A `DONE` result with nothing left for the human may use the compact form, which 
 ## Outcome Brief
 
 Status: DONE
+
 Outcome: The parser now accepts empty input.
+
 Proof: [direct/pass] `uv run pytest tests/test_parser.py` → 12 passed
 <!-- /briefspec -->
 ```

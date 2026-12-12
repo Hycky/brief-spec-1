@@ -26,6 +26,7 @@ DEFAULT_CONFIG: dict[str, dict[str, Any]] = {
     "outcome": {
         "policy": "suggest",
         "one_repair": True,
+        "layout": "lines",
     },
     "state": {
         "retention_days": 14,
@@ -52,6 +53,7 @@ _ALLOWED = {
     ("checkpoint", "minimum_turns_after_checkpoint"),
     ("outcome", "policy"),
     ("outcome", "one_repair"),
+    ("outcome", "layout"),
     ("state", "retention_days"),
     ("explain", "hook"),
     ("explain", "hook_min_files"),
@@ -127,6 +129,7 @@ minimum_turns_after_checkpoint = 2
 [outcome]
 policy = "suggest" # off | suggest | enforce
 one_repair = true
+layout = "lines" # lines | paragraphs (blank line before each field, for chat surfaces)
 
 [state]
 retention_days = 14

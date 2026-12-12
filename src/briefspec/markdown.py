@@ -210,11 +210,50 @@ def _parse_status(raw: object) -> tuple[OutcomeStatus | None, str | None]:
     return status, None
 
 
-def validate_outcome(text: str) -> ValidationResult:
+def _outcome_layout() -> str:
+    from briefspec.config import load_config
+
+    try:
+        return str(load_config().get("outcome", {}).get("layout", "lines"))
+    except Exception:  # noqa: BLE001 - a broken config must not break validation
+        return "lines"
+
+
+def _glued_fields(region: str, names: Iterable[str]) -> list[str]:
+    """Fields that sit on the line right after other text.
+
+    Chat surfaces render Markdown, and Markdown joins consecutive lines into one paragraph, so
+    the brief reads as a single run-on line. A blank line before each field keeps one per line.
+    """
+    names = tuple(names)
+    lines = region.splitlines()
+    glued: list[str] = []
+    for index, line in enumerate(lines):
+        stripped = line.strip().removeprefix("**").removesuffix("**").strip()
+        name = next(
+            (n for n in names if re.match(rf"^{re.escape(n)}\s*:", stripped, re.IGNORECASE)),
+            None,
+        )
+        if name is None or index == 0:
+            continue
+        previous = lines[index - 1].strip()
+        if previous and not previous.startswith("#"):
+            glued.append(name)
+    return glued
+
+
+def validate_outcome(text: str, *, layout: str | None = None) -> ValidationResult:
     region, _ = _bounded_region(text, OUTCOME_START)
     if region is None:
         return ValidationResult(False, "outcome-brief", ("Missing bounded outcome marker",))
     data, errors = _read_sections(region, _OUTCOME_SECTION_ORDER)
+    if (layout or _outcome_layout()) == "paragraphs":
+        glued = _glued_fields(region, _OUTCOME_SECTION_ORDER)
+        if glued:
+            errors.append(
+                "Put a blank line before each field; Markdown joins consecutive lines into one "
+                f"paragraph: {', '.join(glued)}"
+            )
     missing = [name for name in _OUTCOME_SECTION_ORDER if name not in data]
     compact = (
         bool(missing)

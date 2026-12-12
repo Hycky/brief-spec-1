@@ -107,7 +107,9 @@ form. Every other status needs all seven fields.
 ## Outcome Brief
 
 Status: DONE
+
 Outcome: The parser now accepts empty input.
+
 Proof: [direct/pass] `uv run pytest tests/test_parser.py` → 12 passed
 <!-- /briefspec -->
 ```

@@ -248,15 +248,21 @@ Reject mismatched audiences and add the missing regression case.
 ## Outcome Brief
 
 Status: REVIEW
+
 Outcome: The review identified one merge-blocking authentication flaw.
+
 Human action: Review the finding and request the proposed regression test.
+
 Proof:
 - [direct/info kind=file] `src/auth/tokens.py` — audience branch inspected
 - [direct/pass kind=test] `tests/test_tokens.py` — existing targeted tests passed
+
 Gaps:
 - No negative audience regression exists yet.
+
 Next:
 - Add the regression test and rerun the authentication suite.
+
 Open:
 - Whether service-specific audiences should be configured centrally.
 <!-- /briefspec -->

@@ -331,3 +331,54 @@ def test_compact_form_accepts_a_glance_marker() -> None:
     assert result.valid, result.errors
     assert result.data["Status"] == "DONE"
     assert result.data["Form"] == "compact"
+
+
+GLUED_BRIEF = """<!-- briefspec:outcome:v1 -->
+## Outcome Brief
+
+Status: DONE
+Outcome: The parser accepts the file.
+Proof: [direct/pass] `pytest` → 3 passed
+<!-- /briefspec -->
+"""
+
+PARAGRAPH_BRIEF = """<!-- briefspec:outcome:v1 -->
+## Outcome Brief
+
+Status: 🟢 DONE
+
+Outcome: The parser accepts the file.
+
+Proof: [direct/pass] `pytest` → 3 passed
+<!-- /briefspec -->
+"""
+
+
+def test_lines_layout_keeps_glued_fields_valid() -> None:
+    assert validate_outcome(GLUED_BRIEF, layout="lines").valid
+
+
+def test_paragraphs_layout_rejects_glued_fields() -> None:
+    result = validate_outcome(GLUED_BRIEF, layout="paragraphs")
+    assert not result.valid
+    assert any("blank line" in error and "Outcome, Proof" in error for error in result.errors)
+
+
+def test_paragraphs_layout_accepts_blank_line_between_fields() -> None:
+    result = validate_outcome(PARAGRAPH_BRIEF, layout="paragraphs")
+    assert result.valid, result.errors
+
+
+def test_paragraphs_layout_allows_list_items_under_a_field() -> None:
+    text = PARAGRAPH_BRIEF.replace(
+        "Proof: [direct/pass] `pytest` → 3 passed",
+        "Proof:\n- [direct/pass] `pytest` → 3 passed\n- [direct/info] `src/a.py:1` — parser",
+    )
+    assert validate_outcome(text, layout="paragraphs").valid
+
+
+def test_layout_comes_from_config(tmp_path, monkeypatch) -> None:
+    (tmp_path / "config.toml").write_text('[outcome]\nlayout = "paragraphs"\n')
+    monkeypatch.setenv("BRIEF_SPEC_HOME", str(tmp_path))
+    monkeypatch.chdir(tmp_path)
+    assert not validate_outcome(GLUED_BRIEF).valid

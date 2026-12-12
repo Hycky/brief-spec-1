@@ -29,6 +29,9 @@ response structure. Preserve uncertainty and source references; do not turn form
 5. State gaps without softening them.
 6. Give no more than three next actions and three open items.
 7. Render the fields exactly in the order below.
+   Leave a blank line before every field. Chat surfaces render Markdown and join consecutive
+   lines into one paragraph; with `[outcome] layout = "paragraphs"` the validator rejects glued
+   fields.
 8. If available, run `brief-spec validate outcome -` before returning the brief.
 
 ## Required output
@@ -38,7 +41,9 @@ response structure. Preserve uncertainty and source references; do not turn form
 ## Outcome Brief
 
 Status: DONE
+
 Outcome: One sentence describing what is now true.
+
 Human action: None
 
 Proof:
@@ -74,7 +79,9 @@ the full form.
 ## Outcome Brief
 
 Status: DONE
+
 Outcome: One sentence describing what is now true.
+
 Proof: [direct/pass] `command` → observed result
 <!-- /briefspec -->
 ```
