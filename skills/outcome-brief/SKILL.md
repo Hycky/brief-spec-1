@@ -110,6 +110,8 @@ table into chat.
 - Redirect form: when another owner holds Done, such as a tracker, a reviewer, or another hop,
   write `**You:** Open {Owner}.` and `**Done:** {Owner}.`
 - Keep each label on one line. Join several gaps with `; `.
+- Start the `Now` value with the status glance marker (🟢 DONE, 🔵 REVIEW, 🟡 DECIDE, 🟠 BLOCKED,
+  🔴 FAILED), as in `**Now:** 🟢 What is now true.`
 - `brief-spec export --formats phone` renders this form from a stored brief.
 - If available, run `brief-spec validate --format phone -` before sending. It fails on leaked
   fences and leading tables.
