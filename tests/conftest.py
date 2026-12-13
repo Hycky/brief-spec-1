@@ -29,6 +29,12 @@ def hermetic_host_cli_discovery(monkeypatch: pytest.MonkeyPatch) -> None:
     )
 
 
+@pytest.fixture(autouse=True)
+def default_outcome_layout(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A maintainer config.toml with layout = "paragraphs" must not leak into tests."""
+    monkeypatch.setattr("briefspec.markdown._outcome_layout", lambda: "lines")
+
+
 @pytest.fixture
 def isolated_homes(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> dict[str, Path]:
     roots = {

@@ -4,8 +4,11 @@ from collections.abc import Callable
 
 import pytest
 
+from briefspec import markdown as _markdown
 from briefspec.markdown import detect_kind, validate_checkpoint, validate_outcome
 from briefspec.models import CheckpointMode
+
+_REAL_OUTCOME_LAYOUT = _markdown._outcome_layout
 
 
 @pytest.mark.parametrize(
@@ -378,6 +381,9 @@ def test_paragraphs_layout_allows_list_items_under_a_field() -> None:
 
 
 def test_layout_comes_from_config(tmp_path, monkeypatch) -> None:
+    from briefspec import markdown
+
+    monkeypatch.setattr(markdown, "_outcome_layout", _REAL_OUTCOME_LAYOUT)
     (tmp_path / "config.toml").write_text('[outcome]\nlayout = "paragraphs"\n')
     monkeypatch.setenv("BRIEF_SPEC_HOME", str(tmp_path))
     monkeypatch.chdir(tmp_path)
